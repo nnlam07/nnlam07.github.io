@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RIO·HUB: Cửa hàng đồ Minecraft handmade của Rio</title>
+  <meta name="description" content="Hub của Rio: resource pack, skin, pixel art, plugin, thiết kế. 100% handmade, giao trong 24 giờ, bảo hành 30 ngày. Đặt hàng qua Discord." />
+  <meta property="og:title" content="RIO·HUB: Cửa hàng đồ Minecraft handmade" />
+  <meta property="og:description" content="Tự tay làm từng món. Giá ghi sẵn. Đặt qua Discord rio_mc." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=1200&q=70" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' fill='%2335C46A' stroke='%23241608' stroke-width='10'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Nền đêm: mưa glyph kiểu bàn enchant (motif nhận diện của Rio) -->
+  <canvas id="glyphRain" class="glyph-rain" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#cua-hang" class="logo" aria-label="RIO HUB, về đầu trang">RIO<span>·</span>HUB</a>
+      <nav class="menu" id="menu" aria-label="Điều hướng chính">
+        <a href="#cua-hang" class="menu-link">Cửa hàng</a>
+        <a href="#kho-hang" class="menu-link">Kho hàng</a>
+        <a href="#nguoi-ban" class="menu-link">Người bán</a>
+        <a href="#cach-dat" class="menu-link">Cách đặt</a>
+        <a href="#hoi-dap" class="menu-link">Hỏi đáp</a>
+        <a href="#lien-he" class="menu-link">Liên hệ</a>
+      </nav>
+      <button class="btn btn-primary btn-discord-top" type="button" data-copy="rio_mc" data-copy-note="Discord rio_mc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="11" r="1.2" fill="currentColor"/><circle cx="13" cy="11" r="1.2" fill="currentColor"/></svg>
+        rio_mc
+      </button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menu">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ CỬA HÀNG: panel trade chính ============ -->
+    <section class="shop" id="cua-hang" aria-label="Cửa hàng">
+      <div class="panel">
+        <div class="xp-strip">
+          <span class="xp-lvl pixel-font">LV 4+ NĂM</span>
+          <div class="xp-bar" role="img" aria-label="Kinh nghiệm: hơn 4 năm, hơn 120 đơn đã giao"><i></i></div>
+          <span class="xp-count pixel-font">120+ ĐƠN</span>
+        </div>
+        <div class="shop-head">
+          <h1>Cửa hàng của Rio</h1>
+          <p class="shop-sub">Tự tay làm từng món, giao trong 24 giờ, bảo hành 30 ngày. Chọn món, nhắn Discord, nhận file.</p>
+        </div>
+        <div class="trades" id="featuredTrades">
+          <!-- 4 trade hàng đầu, vẽ bởi js/main.js; bản chờ hiển thị khi trang còn tải -->
+          <div class="trade-row skeleton-row" aria-hidden="true">
+            <div class="slot"></div>
+            <div class="t-body"><b>&nbsp;</b><span>&nbsp;</span></div>
+            <div class="t-price">&nbsp;</div>
+          </div>
+          <div class="trade-row skeleton-row" aria-hidden="true">
+            <div class="slot"></div>
+            <div class="t-body"><b>&nbsp;</b><span>&nbsp;</span></div>
+            <div class="t-price">&nbsp;</div>
+          </div>
+        </div>
+        <div class="shop-foot">
+          <span class="foot-note">Đặt hàng và giao file đều qua Discord. Bấm nút để copy, dán vào Discord là xong.</span>
+          <button class="btn btn-primary btn-lg" type="button" data-copy="rio_mc" data-copy-note="Discord rio_mc">
+            Nhắn Discord đặt hàng
+          </button>
+        </div>
+      </div>
+      <p class="shop-hint">Lướt xuống xem đủ 9 món đang bán trong kho. <a href="#kho-hang">Đi tới kho hàng</a>.</p>
+    </section>
+
+    <!-- ============ KHO HÀNG: đủ danh mục ============ -->
+    <section class="vault" id="kho-hang" aria-label="Kho hàng">
+      <div class="sec-head">
+        <h2>Kho hàng</h2>
+        <p>Đủ 9 món đang bán. Giá ghi sẵn, không mặc cả. Nhấn vào món để xem chi tiết.</p>
+      </div>
+      <div class="stall-tabs" id="filters" aria-label="Lọc kho theo quầy"></div>
+      <div class="trade-list" id="tradeList">
+        <div class="trade-row compact skeleton-row" aria-hidden="true">
+          <div class="slot"></div><div class="t-body"><b>&nbsp;</b><span>&nbsp;</span></div><div class="t-price">&nbsp;</div>
+        </div>
+        <div class="trade-row compact skeleton-row" aria-hidden="true">
+          <div class="slot"></div><div class="t-body"><b>&nbsp;</b><span>&nbsp;</span></div><div class="t-price">&nbsp;</div>
+        </div>
+      </div>
+      <p class="vault-note" id="vaultNote"></p>
+    </section>
+
+    <!-- ============ NGƯỜI BÁN ============ -->
+    <section class="seller" id="nguoi-ban" aria-label="Người bán">
+      <div class="seller-grid">
+        <div class="trader-card">
+          <div class="trader-slot">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=400&h=400&q=70" alt="Ảnh bàn làm việc của Rio" width="400" height="400" loading="lazy" />
+          </div>
+          <div class="trader-lore">
+            <b class="pixel-font">RIO</b>
+            <span>Minecraft Creator · Digital Seller</span>
+            <span>Tiếng Việt · English</span>
+            <span>Trả lời trực tiếp, không qua trung gian</span>
+            <span class="lore-price">4.9★ từ 85+ khách hàng</span>
+          </div>
+        </div>
+        <div class="seller-body">
+          <h2>Người bán</h2>
+          <p>Mình là Rio, bắt đầu làm đồ Minecraft từ năm lớp 8: lúc đầu vẽ skin tặng bạn bè, giờ là cửa hàng này với hơn 120 đơn đã giao. Resource pack cho server, plugin quản lý, pixel art và bộ nhận diện cho streamer.</p>
+          <p>Mỗi món ở đây đều tự vẽ hoặc tự code, không dùng asset mua sẵn. Có lỗi trong 30 ngày thì sửa miễn phí, và bản đã mua nhận cập nhật phiên bản mới vĩnh viễn.</p>
+          <ul class="skill-slots" aria-label="Kỹ năng">
+            <li title="Minecraft Building"><span class="mini-slot" data-tint="a"></span>Minecraft Building</li>
+            <li title="Resource Pack"><span class="mini-slot" data-tint="b"></span>Resource Pack</li>
+            <li title="Java Plugin"><span class="mini-slot" data-tint="c"></span>Java Plugin</li>
+            <li title="Pixel Art"><span class="mini-slot" data-tint="d"></span>Pixel Art</li>
+            <li title="Photoshop"><span class="mini-slot" data-tint="e"></span>Photoshop</li>
+            <li title="Web Design"><span class="mini-slot" data-tint="f"></span>Web Design</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÁCH ĐẶT HÀNG ============ -->
+    <section class="howto" id="cach-dat" aria-label="Cách đặt hàng">
+      <div class="sec-head">
+        <h2>Cách đặt hàng</h2>
+        <p>Quy trình thật của mọi đơn, từ đồ có sẵn đến làm riêng.</p>
+      </div>
+      <ol class="receipt-strip">
+        <li>
+          <b>01</b>
+          <p>Nhắn Discord cho <button class="copy-inline" type="button" data-copy="rio_mc" data-copy-note="Discord rio_mc">rio_mc</button>: gửi tên món bạn muốn, hoặc ý tưởng cần làm riêng.</p>
+        </li>
+        <li>
+          <b>02</b>
+          <p>Rio báo giá và thời hạn cụ thể. Hai bên chốt, bạn chuyển khoản.</p>
+        </li>
+        <li>
+          <b>03</b>
+          <p>Nhận file trong 24 giờ qua Discord hoặc email, kèm hướng dẫn cài đặt. Lỗi trong 30 ngày được sửa miễn phí.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ HỎI ĐÁP ============ -->
+    <section class="faq" id="hoi-dap" aria-label="Hỏi đáp">
+      <div class="sec-head">
+        <h2>Hỏi đáp</h2>
+        <p>Những gì khách hay hỏi trước khi chuyển khoản lần đầu.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            Đặt một món mất mấy bước?
+            <span class="faq-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Chọn món trong kho, nhấn nút copy Discord, dán vào Discord và nhắn tên món hoặc ý tưởng. Rio báo giá và thời hạn cụ thể, hai bên chốt là bắt đầu làm.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            Sau khi chuyển khoản, nhận file bằng cách nào?
+            <span class="faq-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Giao qua Discord hoặc email, kèm hướng dẫn cài đặt từng bước. Với plugin, Rio có thể hỗ trợ cài trực tiếp lên server của bạn.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            Bảo hành chạy thế nào?
+            <span class="faq-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>30 ngày từ lúc giao: lỗi gì sửa nấy miễn phí. Bản đã mua nhận bản cập nhật mới vĩnh viễn, không tính thêm tiền.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            Có hoàn tiền không?
+            <span class="faq-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Hoàn 100% trong 3 ngày đầu nếu lỗi không thể sửa. Món làm riêng đã duyệt bản thiết kế thì không hoàn, vì thời gian làm đã đi vào sản phẩm.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            Rio có nhận làm riêng theo ý tưởng không?
+            <span class="faq-mark" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a">
+            <p>Có. Nhắn Discord với ý tưởng của bạn, Rio sẽ báo giá và thời hạn cụ thể. Với món riêng, bạn duyệt từng bước trước khi hoàn thiện.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ QUẦY GIAO DỊCH ============ -->
+    <section class="contact" id="lien-he" aria-label="Liên hệ">
+      <div class="sec-head">
+        <h2>Quầy giao dịch</h2>
+        <p>Kênh chính là Discord. Các kênh còn lại để theo dõi và liên hệ dự phòng.</p>
+      </div>
+      <div class="stand-grid">
+        <div class="stand">
+          <div class="stand-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4 4V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            <div><small>Quầy chính</small><b>Discord: rio_mc</b></div>
+          </div>
+          <button class="btn btn-ghost" type="button" data-copy="rio_mc" data-copy-note="Discord rio_mc">Copy Discord</button>
+        </div>
+        <div class="stand">
+          <div class="stand-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><small>Email dự phòng</small><b>hi@riohub.vn</b></div>
+          </div>
+          <a class="btn btn-ghost" href="mailto:hi@riohub.vn">Gửi email</a>
+        </div>
+        <div class="stand">
+          <div class="stand-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 13.5 20 19M10 14v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><small>Theo dõi</small><b>fb.com/riohub</b></div>
+          </div>
+          <a class="btn btn-ghost" href="https://facebook.com/riohub" target="_blank" rel="noopener">Mở Facebook</a>
+        </div>
+        <div class="stand">
+          <div class="stand-head">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12l11-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <div><small>Xem demo đồ</small><b>youtube.com/@riohub</b></div>
+          </div>
+          <a class="btn btn-ghost" href="https://youtube.com/@riohub" target="_blank" rel="noopener">Mở YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <a href="#cua-hang" class="logo" aria-label="RIO HUB, về đầu trang">RIO<span>·</span>HUB</a>
+      <p>© <span id="year">2026</span> RioHub. Tự tay làm từng món, bán trực tiếp. Không redistribution.</p>
+      <nav class="foot-links" aria-label="Liên kết cuối trang">
+        <a href="#kho-hang">Kho hàng</a>
+        <a href="#hoi-dap">Hỏi đáp</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ============ THẺ HÀNG (modal) ============ -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Đóng thẻ hàng">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <div class="modal-grid">
+        <div class="modal-slot"><img id="mImg" src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=70" alt="" width="800" height="640" /></div>
+        <div class="modal-body">
+          <h3 id="mTitle"></h3>
+          <p class="modal-desc" id="mDesc"></p>
+          <ul class="lore-list" id="mFeatures"></ul>
+          <div class="modal-foot">
+            <div class="price-plaque">
+              <b id="mPrice"></b>
+              <s id="mOld" hidden></s>
+              <small>đổi lấy</small>
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-primary" type="button" id="mBuy">Nhắn Discord đặt món này</button>
+              <button class="btn btn-ghost" type="button" id="mCopyLink">Copy link món này</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span></div>
+  <button class="back-top" id="backTop" type="button" aria-label="Lên đầu trang">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
