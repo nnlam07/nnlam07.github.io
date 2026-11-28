@@ -1,0 +1,545 @@
+/* ============================================================
+   RIO·HUB — style.css
+   World: "Sảnh trade villager" — panel parchment trên khung gỗ,
+   nền đêm mưa glyph. Bevel 3px kiểu Minecraft, không glow.
+   Contrast: mọi cặp màu đã tính theo WCAG 2.x (PASS 4.5:1 / 3:1).
+   ============================================================ */
+
+:root{
+  --paper:     #E9D8AC;  /* parchment nền chính */
+  --paper-2:   #D9C48F;  /* hàng trade */
+  --ink:       #241608;  /* chữ trên parchment */
+  --ink-soft:  #5C4A2E;  /* chữ phụ trên parchment (4.95+ :1) */
+  --night:     #17100A;  /* nền trang */
+  --night-2:   #221709;
+  --wood:      #3B2F22;  /* slot, strip */
+  --wood-2:    #6B4A2B;  /* khung gỗ */
+  --line:      #1E150B;  /* viền bevel */
+  --tan:       #C9A96E;  /* chữ phụ trên nền tối */
+  --emerald:   #35C46A;  /* nút CTA */
+  --emerald-deep:#17A94A;
+  --emerald-ink:#0E2A17;  /* chữ trên emerald (6.79:1) */
+  --emerald-text:#7EC850; /* giá trên nền tối (9.21:1) */
+  --emerald-text-on-paper:#1E5A34; /* chữ xanh trên parchment (5.80:1) */
+  --red:       #B23A2E;  /* dấu vẽ, focus ring (4.21:1 large/3:1) */
+  --shadow-hard: 3px 3px 0 var(--line);
+  --radius: 4px;
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:'Be Vietnam Pro', system-ui, sans-serif;
+  background:var(--night);
+  color:var(--paper);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+img{ max-width:100%; display:block; }
+button{ font-family:inherit; }
+a{ color:var(--emerald-text); }
+
+::selection{ background:var(--emerald); color:var(--emerald-ink); }
+::caret, input, textarea{ caret-color:var(--emerald); }
+
+::-webkit-scrollbar{ width:12px; }
+::-webkit-scrollbar-track{ background:var(--night); }
+::-webkit-scrollbar-thumb{ background:var(--wood-2); border:3px solid var(--night); border-radius:6px; }
+
+:focus-visible{ outline:3px solid var(--red); outline-offset:2px; }
+.topbar :focus-visible,
+.night-zone :focus-visible,
+.footer :focus-visible{ outline-color:var(--emerald); }
+
+button, a, summary, label, [role="button"]{ cursor:pointer; }
+button:disabled{ cursor:not-allowed; }
+
+.container{ max-width:1160px; margin:0 auto; padding:0 1.25rem; }
+section{ scroll-margin-top:84px; }
+.pixel-font{ font-family:'Press Start 2P', monospace; letter-spacing:0; }
+
+/* ---------- Nền đêm: mưa glyph ---------- */
+.glyph-rain{
+  position:fixed; inset:0; z-index:-1;
+  width:100%; height:100%;
+  background:var(--night);
+}
+
+/* ---------- Nút ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  min-height:44px; padding:.75rem 1.4rem;
+  font-family:'Chakra Petch', sans-serif; font-weight:600; font-size:.95rem;
+  border:3px solid var(--line); border-radius:var(--radius);
+  color:var(--ink); text-decoration:none; text-align:center;
+  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.btn .ico{ width:20px; height:20px; flex-shrink:0; }
+.btn-primary{
+  background:var(--emerald); color:var(--emerald-ink);
+  box-shadow:var(--shadow-hard);
+}
+.btn-primary:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--line); }
+.btn-primary:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--line); }
+.btn-ghost{
+  background:transparent; color:var(--paper); border-color:var(--tan);
+}
+.btn-ghost:hover{ background:var(--wood); transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--line); }
+.btn-lg{ font-size:1.05rem; padding:1rem 1.8rem; }
+
+/* ---------- Topbar: thanh gỗ ---------- */
+.topbar{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:var(--wood-2);
+  border-bottom:4px solid var(--line);
+  transition:transform .2s ease;
+}
+.topbar-inner{
+  max-width:1160px; margin:0 auto; padding:0 1.25rem;
+  height:64px; display:flex; align-items:center; gap:1.4rem;
+}
+.logo{
+  font-family:'Press Start 2P', monospace; font-size:.95rem;
+  color:var(--paper); text-decoration:none;
+  text-shadow:2px 2px 0 var(--line);
+}
+.logo span{ color:var(--emerald); }
+
+.menu{ display:flex; gap:1rem; margin-left:.6rem; }
+.menu-link{
+  color:var(--paper); text-decoration:none;
+  font-family:'Chakra Petch', sans-serif; font-weight:600; font-size:.9rem;
+  padding:.45rem .6rem; border:2px solid transparent;
+}
+.menu-link:hover{ border-color:var(--paper); background:rgba(23,16,10,.25); }
+
+.topbar .btn-discord-top{ margin-left:auto; }
+.menu-toggle{
+  display:none; align-items:center; gap:.4rem;
+  background:var(--wood); color:var(--paper);
+  border:3px solid var(--line); border-radius:var(--radius);
+  font-family:'Chakra Petch', sans-serif; font-weight:600; font-size:.9rem;
+  padding:.5rem .9rem; min-height:44px;
+  box-shadow:var(--shadow-hard);
+}
+.menu-toggle .ico{ width:18px; height:18px; }
+.menu-toggle[aria-expanded="true"]{ background:var(--line); }
+
+/* ---------- Cửa hàng: panel trade ---------- */
+.shop{ padding:88px 1.25rem 48px; }
+.panel{
+  max-width:960px; margin:0 auto;
+  background:var(--wood-2); padding:14px;
+  border:4px solid var(--line);
+  box-shadow:0 24px 50px rgba(0,0,0,.55);
+}
+.panel-inner, .trades, .shop-foot, .xp-strip, .shop-head{ background:var(--paper); }
+
+.xp-strip{
+  display:flex; align-items:center; gap:1rem;
+  padding:.8rem 1.2rem;
+  border:3px solid var(--line); background:var(--wood);
+  color:var(--tan);
+}
+.xp-lvl, .xp-count{ font-size:11px; color:var(--paper); }
+.xp-bar{
+  flex:1; height:14px; background:var(--line);
+  border:2px solid var(--line); position:relative;
+}
+.xp-bar i{ position:absolute; inset:0; background:var(--emerald-deep); }
+
+.shop-head{ padding:1.5rem 1.4rem .9rem; border-bottom:3px solid var(--line); }
+.shop-head h1{
+  font-family:'Chakra Petch', sans-serif; font-weight:700;
+  font-size:clamp(2.2rem, 5vw, 3.2rem); line-height:1.05;
+  text-transform:uppercase; color:var(--ink); letter-spacing:.01em;
+}
+.shop-sub{ color:var(--ink-soft); margin-top:.5rem; max-width:62ch; font-size:1rem; }
+
+.trades{ padding:.9rem 1.2rem; display:flex; flex-direction:column; gap:.7rem; }
+
+.trade-row{
+  display:flex; align-items:center; gap:1rem; width:100%;
+  background:var(--paper-2); border:3px solid var(--line); border-radius:var(--radius);
+  padding:.7rem .9rem; text-align:left;
+  box-shadow:var(--shadow-hard);
+  transition:transform .15s ease, box-shadow .15s ease;
+  font:inherit; color:var(--ink);
+}
+.trade-row:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--line); }
+.trade-row:active{ transform:translate(2px,2px); box-shadow:1px 1px 0 var(--line); }
+
+.slot{
+  width:64px; height:64px; flex-shrink:0;
+  background:var(--wood); border:3px solid var(--line);
+  box-shadow:inset 2px 2px 0 rgba(233,216,172,.14), inset -2px -2px 0 rgba(0,0,0,.4);
+  overflow:hidden; position:relative;
+}
+.slot img{ width:100%; height:100%; object-fit:cover; aspect-ratio:1/1; }
+
+.stamp{
+  position:absolute; top:6px; left:6px; z-index:1;
+  font-family:'Chakra Petch', sans-serif; font-size:.7rem; font-weight:700;
+  letter-spacing:.05em; text-transform:uppercase;
+  background:var(--paper); color:var(--ink);
+  border:2px solid var(--line); padding:.15rem .4rem;
+}
+.t-body{ flex:1; min-width:0; }
+.t-body b{
+  display:block; font-family:'Chakra Petch', sans-serif;
+  font-size:1.12rem; font-weight:700; color:var(--ink); line-height:1.25;
+}
+.t-body span{ display:block; color:var(--ink-soft); font-size:.9rem; margin-top:.15rem;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.t-arrow{ flex-shrink:0; width:26px; height:26px; color:var(--ink); }
+.t-price{
+  flex-shrink:0; background:var(--line); color:var(--emerald-text);
+  border:3px solid var(--line); border-radius:var(--radius);
+  padding:.55rem .9rem; text-align:right; min-width:128px;
+  box-shadow:inset 2px 2px 0 rgba(126,200,80,.12);
+}
+.t-price b{ display:block; font-family:'Chakra Petch', sans-serif; font-size:1.15rem; font-weight:700; }
+.t-price s{ display:block; color:var(--tan); font-size:.78rem; }
+.t-price small{ display:block; color:var(--tan); font-size:.72rem; letter-spacing:.08em; }
+
+.shop-foot{
+  position:sticky; bottom:12px; z-index:5;
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  padding:1rem 1.6rem 1.2rem; border-top:3px solid var(--line);
+  background:var(--paper);
+}
+.foot-note{ color:var(--ink-soft); font-size:.92rem; flex:1; min-width:240px; }
+.shop-foot .btn{ color:var(--emerald-ink); }
+
+.shop-hint{
+  max-width:960px; margin:1.2rem auto 0; text-align:center;
+  color:var(--tan); font-size:.95rem;
+}
+.shop-hint a{ color:var(--emerald-text); }
+
+/* ---------- Sections chung ---------- */
+.sec-head{ max-width:680px; margin:0 auto 2.4rem; text-align:left; }
+.sec-head h2{
+  font-family:'Chakra Petch', sans-serif; font-weight:700;
+  font-size:clamp(1.7rem, 3.2vw, 2.3rem);
+  text-transform:uppercase; color:var(--paper); letter-spacing:.01em;
+  padding-bottom:.6rem; margin-bottom:.7rem;
+  border-bottom:4px solid var(--wood-2);
+  display:inline-block;
+}
+.sec-head p{ color:var(--tan); }
+
+.vault{ padding:72px 1.25rem; }
+.night-zone{ color:var(--paper); }
+
+/* ---------- Tabs quầy ---------- */
+.stall-tabs{
+  max-width:960px; margin:0 auto 1.4rem;
+  display:flex; flex-wrap:wrap; gap:.55rem;
+}
+.stall-tab{
+  background:var(--wood); color:var(--paper);
+  border:3px solid var(--line); border-radius:var(--radius);
+  font-family:'Chakra Petch', sans-serif; font-weight:600; font-size:.88rem;
+  padding:.55rem 1rem; min-height:44px;
+  box-shadow:var(--shadow-hard);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.stall-tab:hover{ transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--line); }
+.stall-tab[aria-pressed="true"]{
+  background:var(--emerald); color:var(--emerald-ink);
+  transform:translate(2px,2px); box-shadow:1px 1px 0 var(--line);
+}
+
+/* ---------- Danh sách kho ---------- */
+.trade-list{ max-width:960px; margin:0 auto; display:flex; flex-direction:column; gap:.8rem; }
+.trade-row.compact{ padding:.6rem .9rem; }
+.trade-row.compact .slot{ width:56px; height:56px; }
+.trade-row.compact .t-body b{ font-size:1rem; }
+.trade-row.compact .t-price{ min-width:110px; padding:.4rem .7rem; }
+.trade-row.compact .t-price b{ font-size:1rem; }
+
+.state-row{
+  max-width:960px; margin:0 auto;
+  background:var(--paper-2); border:3px solid var(--line);
+  color:var(--ink); padding:1.1rem 1.3rem; font-size:.95rem;
+  box-shadow:var(--shadow-hard);
+}
+.state-row b{ display:block; font-family:'Chakra Petch', sans-serif; margin-bottom:.2rem; }
+.state-row .copy-inline{ background:none; border:none; padding:0; }
+
+.vault-note{ max-width:960px; margin:1rem auto 0; color:var(--tan); font-size:.9rem; min-height:1.4em; }
+
+/* Skeleton khi trang còn tải */
+.skeleton-row{ pointer-events:none; }
+.skeleton-row .slot{ background:var(--wood); }
+.skeleton-row b, .skeleton-row span{ display:block; height:.9rem; background:var(--paper-2); opacity:.5; border-radius:2px; }
+.skeleton-row span{ width:60%; }
+.skeleton-row .t-price{ background:var(--wood); border-color:var(--line); }
+.skeleton-row .t-price, .skeleton-row b, .skeleton-row span{ animation:pulse 1.2s ease-in-out infinite; }
+@keyframes pulse{ 50%{ opacity:.3; } }
+
+/* ---------- Người bán ---------- */
+.seller{ padding:72px 1.25rem; }
+.seller-grid{
+  max-width:960px; margin:0 auto;
+  display:grid; grid-template-columns:380px 1fr; gap:2.4rem; align-items:start;
+}
+.trader-card{
+  background:var(--wood-2); padding:12px; border:4px solid var(--line);
+  box-shadow:0 18px 40px rgba(0,0,0,.5);
+}
+.trader-slot{
+  border:3px solid var(--line); background:var(--wood); overflow:hidden;
+}
+.trader-slot img{ width:100%; aspect-ratio:1/1; object-fit:cover; }
+.trader-lore{
+  background:var(--paper); border:3px solid var(--line); border-top:none;
+  padding:1rem 1.2rem 1.2rem; display:flex; flex-direction:column; gap:.35rem;
+}
+.trader-lore b{ color:var(--ink); font-size:.8rem; }
+.trader-lore span{ color:var(--ink-soft); font-size:.92rem; }
+.trader-lore .lore-price{ color:var(--emerald-text-on-paper); font-weight:700; }
+
+.seller-body h2{
+  font-family:'Chakra Petch', sans-serif; font-weight:700;
+  font-size:clamp(1.7rem, 3.2vw, 2.3rem);
+  text-transform:uppercase; color:var(--paper); letter-spacing:.01em;
+  display:inline-block; padding-bottom:.6rem; margin-bottom:1rem;
+  border-bottom:4px solid var(--wood-2);
+}
+.seller-body p{ color:var(--tan); margin-bottom:.9rem; max-width:62ch; }
+
+.skill-slots{ list-style:none; display:flex; flex-wrap:wrap; gap:.6rem 1.1rem; margin-top:1.2rem; }
+.skill-slots li{
+  display:flex; align-items:center; gap:.5rem;
+  color:var(--tan); font-size:.9rem; font-family:'Chakra Petch', sans-serif; font-weight:600;
+}
+.mini-slot{
+  width:30px; height:30px; border:3px solid var(--line); background:var(--wood);
+  box-shadow:inset 2px 2px 0 rgba(233,216,172,.14), inset -2px -2px 0 rgba(0,0,0,.4);
+  display:inline-block;
+}
+.mini-slot[data-tint="a"]{ background:#5B8C4A; }
+.mini-slot[data-tint="b"]{ background:#C77B4B; }
+.mini-slot[data-tint="c"]{ background:#7A6BB8; }
+.mini-slot[data-tint="d"]{ background:#C95A8C; }
+.mini-slot[data-tint="e"]{ background:#4B87A8; }
+.mini-slot[data-tint="f"]{ background:#A8A04B; }
+
+/* ---------- Cách đặt hàng: dải biên nhận ---------- */
+.howto{ padding:72px 1.25rem; background:var(--night-2); border-block:4px solid var(--line); }
+.receipt-strip{
+  list-style:none; max-width:960px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem;
+  counter-reset:step;
+}
+.receipt-strip li{
+  background:var(--paper); border:3px solid var(--line);
+  padding:1.2rem 1.3rem 1.3rem; color:var(--ink);
+  box-shadow:var(--shadow-hard); position:relative;
+}
+.receipt-strip b{
+  display:block; font-family:'Press Start 2P', monospace;
+  font-size:1rem; color:var(--emerald-text-on-paper); margin-bottom:.7rem;
+}
+.receipt-strip p{ font-size:.95rem; color:var(--ink); line-height:1.55; }
+.copy-inline{
+  font:inherit; font-weight:700; color:var(--emerald-text-on-paper);
+  background:none; border:none; padding:0;
+  border-bottom:2px dashed var(--emerald-deep);
+}
+.copy-inline:hover{ color:var(--ink); border-bottom-style:solid; }
+
+/* ---------- Hỏi đáp ---------- */
+.faq{ padding:72px 1.25rem; }
+.faq-list{ max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:.8rem; }
+.faq-item{ background:var(--paper-2); border:3px solid var(--line); box-shadow:var(--shadow-hard); }
+.faq-q{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  background:none; border:none; text-align:left;
+  padding:1rem 1.2rem; font-family:'Chakra Petch', sans-serif;
+  font-weight:600; font-size:1rem; color:var(--ink); min-height:44px;
+}
+.faq-mark{
+  font-family:'Chakra Petch', sans-serif; font-weight:700; font-size:1.3rem;
+  color:var(--paper); background:var(--emerald-text-on-paper);
+  width:32px; height:32px; flex-shrink:0;
+  display:grid; place-items:center; border:2px solid var(--line);
+  transition:transform .2s ease;
+}
+.faq-item.open .faq-mark{ transform:rotate(45deg); }
+.faq-a{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
+.faq-a p{ padding:0 1.2rem 1.1rem; color:var(--ink-soft); font-size:.95rem; }
+
+/* ---------- Quầy giao dịch ---------- */
+.contact{ padding:72px 1.25rem 88px; }
+.stand-grid{
+  max-width:960px; margin:0 auto;
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:1rem;
+}
+.stand{
+  background:var(--paper-2); border:3px solid var(--line); box-shadow:var(--shadow-hard);
+  padding:1.1rem 1.2rem; display:flex; flex-direction:column; gap:.9rem;
+}
+.stand-head{ display:flex; align-items:center; gap:.8rem; }
+.stand-head .ico{ width:30px; height:30px; color:var(--ink); flex-shrink:0; }
+.stand-head small{ display:block; color:var(--ink-soft); font-size:.78rem; }
+.stand-head b{ color:var(--ink); font-size:1rem; word-break:break-word; }
+.stand .btn{ width:100%; }
+.stand .btn-ghost{ background:var(--wood); color:var(--paper); border-color:var(--line); }
+
+/* ---------- Footer ---------- */
+.footer{ border-top:4px solid var(--line); background:var(--wood); padding:1.6rem 1.25rem; }
+.footer-inner{
+  max-width:1160px; margin:0 auto;
+  display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap;
+}
+.footer p{ color:var(--tan); font-size:.85rem; }
+.foot-links{ display:flex; gap:1.2rem; }
+.foot-links a{ color:var(--paper); font-size:.88rem; text-decoration:none; }
+.foot-links a:hover{ color:var(--emerald-text); text-decoration:underline; text-underline-offset:3px; }
+
+/* ---------- Modal thẻ hàng ---------- */
+.modal{ position:fixed; inset:0; z-index:110; display:none; place-items:center; padding:1rem; }
+.modal.open{ display:grid; }
+.modal-backdrop{ position:absolute; inset:0; background:rgba(10,6,2,.78); }
+.modal-box{
+  position:relative; width:min(780px,100%); max-height:92vh; overflow:auto;
+  background:var(--wood-2); border:4px solid var(--line);
+  box-shadow:0 30px 70px rgba(0,0,0,.6);
+  padding:12px;
+}
+.modal-close{
+  position:absolute; top:22px; right:22px; z-index:2;
+  width:44px; height:44px;
+  background:var(--paper); color:var(--ink);
+  border:3px solid var(--line); border-radius:var(--radius);
+  display:grid; place-items:center; box-shadow:var(--shadow-hard);
+}
+.modal-close .ico{ width:20px; height:20px; }
+.modal-close:hover{ background:var(--paper-2); }
+.modal-grid{ display:grid; grid-template-columns:340px 1fr; background:var(--paper); border:3px solid var(--line); }
+.modal-slot{ background:var(--wood); border-right:3px solid var(--line); min-height:300px; }
+.modal-slot img{ width:100%; height:100%; object-fit:cover; aspect-ratio:4/3.2; }
+.modal-body{ padding:1.4rem 1.5rem 1.6rem; color:var(--ink); }
+.modal-body h3{ font-family:'Chakra Petch', sans-serif; font-size:1.5rem; text-transform:uppercase; letter-spacing:.01em; }
+.modal-desc{ color:var(--ink-soft); margin:.5rem 0 1rem; font-size:.95rem; }
+.lore-list{ list-style:none; display:flex; flex-direction:column; gap:.4rem; margin-bottom:1.2rem; }
+.lore-list li{
+  position:relative; padding-left:1.5rem;
+  color:var(--ink-soft); font-size:.93rem;
+}
+.lore-list li::before{
+  content:''; position:absolute; left:0; top:.32em;
+  width:10px; height:10px; background:var(--emerald-deep); border:2px solid var(--line);
+}
+.modal-foot{ display:flex; flex-direction:column; gap:1rem; }
+.price-plaque{
+  align-self:flex-start; background:var(--line); color:var(--emerald-text);
+  border:3px solid var(--line); padding:.7rem 1.1rem;
+  display:flex; align-items:baseline; gap:.7rem;
+  box-shadow:inset 2px 2px 0 rgba(126,200,80,.12);
+}
+.price-plaque b{ font-family:'Chakra Petch', sans-serif; font-size:1.5rem; }
+.price-plaque s{ color:var(--tan); font-size:.9rem; }
+.price-plaque small{ color:var(--tan); font-size:.75rem; letter-spacing:.08em; }
+.modal-actions{ display:flex; gap:.7rem; flex-wrap:wrap; }
+.modal-actions .btn-primary{ color:var(--emerald-ink); }
+.modal-actions .btn-ghost{ background:transparent; color:var(--ink); border-color:var(--ink-soft); }
+.modal-actions .btn-ghost:hover{ background:var(--paper-2); box-shadow:3px 3px 0 var(--ink-soft); }
+
+/* ---------- Toast + back-top ---------- */
+.toast{
+  position:fixed; left:50%; bottom:26px; z-index:130;
+  transform:translate(-50%,14px); opacity:0; pointer-events:none;
+  background:var(--paper); color:var(--ink);
+  border:3px solid var(--line); box-shadow:var(--shadow-hard);
+  padding:.75rem 1.2rem; font-size:.92rem; font-weight:500;
+  transition:transform .25s ease, opacity .25s ease;
+  max-width:min(92vw, 480px);
+}
+.toast.show{ transform:translate(-50%,0); opacity:1; }
+
+.back-top{
+  position:fixed; right:20px; bottom:20px; z-index:90;
+  width:46px; height:46px;
+  background:var(--emerald); color:var(--emerald-ink);
+  border:3px solid var(--line); border-radius:var(--radius);
+  display:grid; place-items:center; box-shadow:var(--shadow-hard);
+  opacity:0; pointer-events:none; transform:translateY(10px);
+  transition:opacity .25s ease, transform .25s ease;
+}
+.back-top .ico{ width:22px; height:22px; }
+.back-top.show{ opacity:1; pointer-events:auto; transform:none; }
+
+/* ---------- Reveal một lần cho trade row (MOTION: 1 moment) ---------- */
+.reveal-row{ opacity:0; transform:translateY(16px); }
+.reveal-row.in{
+  opacity:1; transform:none;
+  transition:opacity .55s cubic-bezier(.22,1,.36,1), transform .55s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--d, 0s);
+}
+
+/* ---------- Responsive: 4 trạng thái (nav gập ở 1020, compact 600) ---------- */
+@media (max-width: 1020px){
+  /* Dải 760-1020: nav desktop không còn đủ chỗ -> gập thành menu có nhãn */
+  .menu{
+    display:none; position:absolute; top:calc(100% + 8px); left:1.25rem; right:1.25rem;
+    flex-direction:column; gap:.3rem;
+    background:var(--wood-2); border:3px solid var(--line);
+    padding:.7rem; box-shadow:0 20px 44px rgba(0,0,0,.55);
+  }
+  .menu.open{ display:flex; }
+  .menu-link{ padding:.8rem .7rem; font-size:1rem; }
+  .menu-toggle{ display:inline-flex; }
+  .topbar-inner{ gap:1rem; }
+
+  .seller-grid{ grid-template-columns:1fr; }
+  .trader-card{ max-width:420px; }
+  .modal-grid{ grid-template-columns:1fr; }
+  .modal-slot{ border-right:none; border-bottom:3px solid var(--line); }
+  .modal-slot img{ aspect-ratio:16/9; }
+}
+
+@media (max-width: 600px){
+  .topbar .btn-discord-top{ display:none; }
+}
+
+@media (max-width: 760px){
+  .shop{ padding:96px 1rem 44px; }
+  .shop-head{ padding:1.3rem 1.1rem 1rem; }
+  .trades{ padding:.8rem .9rem; }
+  .shop-foot{ padding:.9rem 1.1rem 1.2rem; }
+
+  .trade-row{ flex-wrap:wrap; }
+  .t-body{ flex:1 1 calc(100% - 96px); }
+  .t-arrow{ display:none; }
+  .t-price{ flex:1 1 100%; display:flex; align-items:baseline; gap:.6rem; text-align:left; }
+  .t-price b{ font-size:1.05rem; }
+  .t-price small{ margin-left:auto; }
+
+  .receipt-strip{ grid-template-columns:1fr; }
+  .stand-grid{ grid-template-columns:1fr; }
+  .xp-strip{ padding:.7rem .9rem; }
+  .xp-lvl, .xp-count{ font-size:11px; }
+  .vault, .seller, .howto, .faq, .contact{ padding-block:52px; }
+}
+
+@media (max-width: 480px){
+  .shop-sub{ font-size:.92rem; }
+  .trade-row.compact{ flex-wrap:wrap; }
+  .trade-row.compact .t-price{ flex:1 1 100%; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  html{ scroll-behavior:auto; }
+  .reveal-row{ opacity:1; transform:none; }
+}
