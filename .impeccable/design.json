@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T00:00:00+07:00",
+  "title": "Design System: RIO·HUB",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "primary-surface", "displayName": "Villager Parchment", "canonical": "#E9D8AC", "tonalRamp": ["#F2E6C6", "#E9D8AC", "#E0CCA0", "#D9C48F"] },
+      "night": { "role": "ground", "displayName": "Enchant Night", "canonical": "#17100A", "tonalRamp": ["#221709", "#17100A", "#0E0906"] },
+      "emerald": { "role": "accent", "displayName": "Emerald Bright", "canonical": "#35C46A", "tonalRamp": ["#7EC850", "#35C46A", "#17A94A", "#0E2A17"] },
+      "ink": { "role": "text", "displayName": "Deep Ink", "canonical": "#241608", "tonalRamp": ["#241608", "#3B2A18", "#5C4A2E"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Chakra Petch Display", "purpose": "h1/h2 uppercase, luôn có viền hoặc gạch oak." },
+      "pixel": { "displayName": "Press Start 2P HUD", "purpose": "Chỉ logo và số HUD, floor 11px." }
+    },
+    "shadows": [
+      { "name": "hard-bevel", "value": "3px 3px 0 #1E150B", "purpose": "Bậc thang mặc định cho nút, hàng, tab, thẻ." },
+      { "name": "hard-bevel-lift", "value": "4px 4px 0 #1E150B", "purpose": "Hover nhấc 1px kèm bóng dày thêm." },
+      { "name": "hard-bevel-press", "value": "1px 1px 0 #1E150B", "purpose": "Active nhấn xuống 2px." },
+      { "name": "panel-ground", "value": "0 24px 50px rgba(0,0,0,.55)", "purpose": "Panel chính nổi trên nền đêm." },
+      { "name": "slot-inset", "value": "inset 2px 2px 0 rgba(233,216,172,.14), inset -2px -2px 0 rgba(0,0,0,.4)", "purpose": "Miệng slot kiểu inventory." }
+    ],
+    "motion": [
+      { "name": "reveal-once", "value": "cubic-bezier(0.22, 1, 0.36, 1) 550ms, stagger 60ms", "purpose": "Authored moment duy nhất: 4 hàng hero hiện ra một lần." },
+      { "name": "press", "value": "150ms ease", "purpose": "Hover/active của nút và hàng." }
+    ],
+    "breakpoints": [
+      { "name": "nav-collapse", "value": "1020px" },
+      { "name": "stack", "value": "760px" },
+      { "name": "compact", "value": "600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Nút đặt hàng chính, emerald, bóng cứng.",
+      "html": "<button class=\"ds-btn-primary\">Nhắn Discord đặt hàng</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;min-height:44px;padding:12px 22px;background:#35C46A;color:#0E2A17;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:.95rem;border:3px solid #1E150B;border-radius:4px;box-shadow:3px 3px 0 #1E150B;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.ds-btn-primary:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #1E150B}.ds-btn-primary:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1E150B}.ds-btn-primary:focus-visible{outline:3px solid #1E5A34;outline-offset:2px}"
+    },
+    {
+      "name": "Trade Row",
+      "kind": "custom",
+      "refersTo": "trade-row",
+      "description": "Hàng sản phẩm dạng trade villager: slot, tên, lore, mũi tên, plaque giá.",
+      "html": "<button class=\"ds-trade-row\"><span class=\"ds-slot\"><img alt=\"\" /></span><span class=\"ds-t-body\"><b>Tên món</b><span>Lore một dòng</span></span><span class=\"ds-t-price\"><b>150.000₫</b><small>đổi lấy</small></span></button>",
+      "css": ".ds-trade-row{display:flex;align-items:center;gap:16px;width:100%;background:#D9C48F;border:3px solid #1E150B;border-radius:4px;padding:11px 14px;text-align:left;box-shadow:3px 3px 0 #1E150B;cursor:pointer;font:inherit;color:#241608;transition:transform .15s ease,box-shadow .15s ease}.ds-trade-row:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #1E150B}.ds-slot{width:64px;height:64px;flex-shrink:0;background:#3B2F22;border:3px solid #1E150B;box-shadow:inset 2px 2px 0 rgba(233,216,172,.14),inset -2px -2px 0 rgba(0,0,0,.4);overflow:hidden}.ds-slot img{width:100%;height:100%;object-fit:cover}.ds-t-body{flex:1;min-width:0}.ds-t-body b{display:block;font-family:'Chakra Petch',sans-serif;font-size:1.12rem;color:#241608}.ds-t-body span{display:block;color:#5C4A2E;font-size:.9rem}.ds-t-price{flex-shrink:0;background:#1E150B;color:#7EC850;border:3px solid #1E150B;border-radius:4px;padding:9px 14px;text-align:right;min-width:128px}.ds-t-price b{display:block;font-family:'Chakra Petch',sans-serif;font-size:1.15rem}.ds-t-price small{display:block;color:#C9A96E;font-size:.72rem;letter-spacing:.08em}"
+    },
+    {
+      "name": "Stall Tab",
+      "kind": "chip",
+      "refersTo": "stall-tab",
+      "description": "Tab lọc kho; active là nền emerald nhấn xuống.",
+      "html": "<button class=\"ds-stall-tab\" aria-pressed=\"true\">Minecraft</button>",
+      "css": ".ds-stall-tab{background:#3B2F22;color:#E9D8AC;border:3px solid #1E150B;border-radius:4px;font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:.88rem;padding:9px 16px;min-height:44px;box-shadow:3px 3px 0 #1E150B;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}.ds-stall-tab[aria-pressed=\"true\"]{background:#35C46A;color:#0E2A17;transform:translate(2px,2px);box-shadow:1px 1px 0 #1E150B}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Quầy trade villager trong đêm enchant",
+    "overview": "Mọi sản phẩm là một cuộc trao đổi trong game: slot bevel, lore, mũi tên, giá đổi lấy trong plaque emerald. Panel parchment đặt trong khung gỗ trên nền đêm, phía sau là mưa glyph kiểu bàn enchant (motif nhận diện của Rio). Chiều sâu là bevel 3px và keyline, không glow, không gradient.",
+    "keyCharacteristics": ["Slot bevel kiểu inventory", "Emerald chỉ là tiền tệ", "Trạng thái vẽ bằng ký hiệu kèm màu", "Một authored moment duy nhất ở hero"],
+    "rules": [
+      { "name": "The Emerald Is Money Rule", "body": "Emerald chỉ xuất hiện ở giá và nút đặt hàng.", "section": "colors" },
+      { "name": "The 11px Floor Rule", "body": "Chữ chức năng nhỏ nhất 11px, kể cả pixel font.", "section": "typography" },
+      { "name": "The One Rain Rule", "body": "Mưa glyph chỉ sống trên nền đêm, không vào panel parchment.", "section": "components" }
+    ],
+    "dos": [
+      "Do dùng bevel 3px + keyline cho mọi bề mặt bậc thang",
+      "Do kiểm tra contrast bằng công thức trước khi dùng màu mới",
+      "Do vẽ trạng thái bằng ký hiệu kèm màu"
+    ],
+    "donts": [
+      "Don't dùng gradient, glow, glassmorphism hay grid nền",
+      "Don't dùng emoji làm icon",
+      "Don't đặt kicker/eyebrow trên tiêu đề section",
+      "Don't cho mưa glyph vào bên trong panel parchment"
+    ]
+  }
+}
