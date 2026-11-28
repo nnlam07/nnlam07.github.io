@@ -1,0 +1,6 @@
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/live/
+node_modules/
+.DS_Store
+Thumbs.db
