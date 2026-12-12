@@ -1,6 +1,6 @@
 ---
 name: RIO·HUB
-description: Cửa hàng đồ Minecraft handmade của Rio — world "Sảnh trade villager"
+description: Cửa hàng đồ Minecraft handmade của Rio, world "Sảnh trade villager"
 colors:
   paper: "#E9D8AC"
   paper-2: "#D9C48F"
@@ -18,6 +18,14 @@ colors:
   emerald-text: "#7EC850"
   emerald-text-on-paper: "#1E5A34"
   red: "#B23A2E"
+  forest-sky-top: "#111B20"
+  forest-sky-bottom: "#243238"
+  forest-far: "#35484B"
+  forest-middle: "#2B4338"
+  forest-near: "#1F372B"
+  forest-trunk: "#3B2F22"
+  forest-moon: "#D9C48F"
+  forest-star: "#E9D8AC"
   tint-a: "#5B8C4A"
   tint-b: "#C77B4B"
   tint-c: "#7A6BB8"
@@ -89,9 +97,9 @@ components:
 
 Mọi sản phẩm trình bày như một cuộc trao đổi trong Minecraft: đồ đặt trong slot bevel,
 tên và lore bên phải, mũi tên, giá đổi lấy trong plaque emerald. Trang là một quầy hàng
-thật đặt trên nền đêm, phía sau là mưa glyph kiểu bàn enchant (motif nhận diện của Rio).
-Bề mặt parchment và gỗ là chất liệu chính; emerald là thứ tiền tệ duy nhất. Không glow,
-không gradient, không glassmorphism: chiều sâu đến từ bevel 3px, viền keyline và bóng cứng.
+thật đặt trước nền rừng pixel ban đêm, có trăng vuông, đồi xa và hai lớp thông hình khối.
+Rừng chỉ tạo bầu không khí; panel parchment giữ vùng đọc rõ. Parchment và gỗ là chất liệu
+chính, emerald là tiền tệ duy nhất. Chiều sâu đến từ bevel 3px, keyline và bóng cứng.
 
 **Key Characteristics:**
 - Panel parchment trong khung gỗ, slot bevel kiểu inventory Minecraft
@@ -112,7 +120,13 @@ Bảng màu lấy từ thế giới Minecraft: giấy parchment, gỗ, mực ink
 - **Ink Emerald** (#1E5A34): chữ xanh và chip trạng thái trên parchment (5.80:1).
 
 ### Neutral
-- **Enchant Night** (#17100A): nền trang; mưa glyph sống trên nền này.
+- **Forest Night Sky** (#111B20): nền canvas phía sau các panel; lớp trời pixel.
+- **Distant Ridge** (#35484B): đồi xa tạo lớp sâu phía chân trời.
+- **Deep Pine** (#2B4338): lớp thông giữa.
+- **Near Pine** (#1F372B): lớp rừng tiền cảnh.
+- **Deep Forest Ground** (#15261E): nền đất phía dưới rừng.
+- **Moonlight** (#D9C48F): trăng vuông, cùng họ parchment.
+- **Pixel Star** (#E9D8AC): sao điểm nhỏ, cùng màu nền panel.
 - **Deep Slot Wood** (#3B2F22): slot, strip, nền nút ghost trên tối.
 - **Oak Frame** (#6B4A2B): khung panel, topbar.
 - **Keyline** (#1E150B): mọi viền bevel, nền price plaque.
@@ -158,14 +172,14 @@ horizontal overflow ở mọi width đã quét (1440 → 390).
 
 ## Elevation & Depth
 
-Chiều sâu là bevel, không phải blur: bóng cứng 3px cùng keyline (world Minecraft UI
-dùng bevel thật, đây là đặc trưng thế giới, không phải neobrutalism mượn). Panel nổi
-trên nền đêm bằng một bóng mềm lớn (0 24px 50px) làm ground. Slot dùng inset bevel
-sáng/tối 2px. Glow chỉ tồn tại trong mưa glyph (một pixel sáng đầu cột).
+Chiều sâu UI là bevel, không phải blur: bóng cứng 3px cùng keyline; panel nổi trên nền
+rừng bằng bóng mềm lớn (0 24px 50px rgba(0,0,0,.55)). Slot dùng inset bevel sáng/tối
+2px. Nền rừng là canvas pixel tĩnh, chỉ vẽ lại khi viewport đổi kích thước; không có
+animation tự chạy.
 
 ### Shadow Vocabulary
 - **Hard bevel** (`3px 3px 0 var(--line)`): nút, hàng, tab, thẻ FAQ. Hover 4px, active 1px.
-- **Panel ground** (`0 24px 50px rgba(0,0,0,.55)`): panel chính nổi trên đêm.
+- **Panel ground** (`0 24px 50px rgba(0,0,0,.55)`): panel chính nổi trên rừng.
 - **Slot inset** (`inset 2px 2px 0 rgba(233,216,172,.14), inset -2px -2px 0 rgba(0,0,0,.4)`): miệng slot.
 
 ## Shapes
@@ -203,7 +217,7 @@ Slot và mini-slot vuông 1:1. Tem trạng thái là nhãn giấy nhỏ góc slo
 - **Do** kiểm tra contrast 4.5:1 (chữ thường) bằng công thức trước khi dùng màu mới.
 
 ### Don't:
-- **Don't** dùng gradient, glow, glassmorphism hay grid nền: world là bevel phẳng + đêm mưa glyph.
+- **Don't** dùng gradient, glow, glassmorphism hay grid nền: world là bevel phẳng trước rừng pixel ban đêm.
 - **Don't** dùng emoji làm icon: icon là SVG vẽ nét thống nhất.
 - **Don't** đặt kicker/eyebrow trên tiêu đề section: heading tự nói.
-- **Don't** cho mưa glyph vào bên trong panel parchment: mưa chỉ sống trên nền đêm.
+- **Don't** vẽ rừng, trăng hoặc sao lên trên panel parchment; cảnh chỉ nằm ở canvas nền.
