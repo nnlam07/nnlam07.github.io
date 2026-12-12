@@ -31,11 +31,13 @@ html{ scroll-behavior:smooth; }
 
 body{
   font-family:'Be Vietnam Pro', system-ui, sans-serif;
-  background:var(--night);
+  background:#111B20;
   color:var(--paper);
   line-height:1.6;
   overflow-x:hidden;
 }
+
+main, .footer{ position:relative; z-index:1; }
 
 img{ max-width:100%; display:block; }
 button{ font-family:inherit; }
@@ -60,11 +62,13 @@ button:disabled{ cursor:not-allowed; }
 section{ scroll-margin-top:84px; }
 .pixel-font{ font-family:'Press Start 2P', monospace; letter-spacing:0; }
 
-/* ---------- Nền đêm: mưa glyph ---------- */
-.glyph-rain{
-  position:fixed; inset:0; z-index:-1;
+/* Rừng pixel đêm: canvas tĩnh phía sau các panel parchment */
+.forest-backdrop{
+  position:fixed; inset:0; z-index:0;
   width:100%; height:100%;
-  background:var(--night);
+  background:#111B20;
+  image-rendering:pixelated;
+  pointer-events:none;
 }
 
 /* ---------- Nút ---------- */
